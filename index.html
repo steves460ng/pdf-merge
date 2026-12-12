@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF 병합기 - 간편하고 안전한 PDF 합치기</title>
+    <title data-i18n="pageTitle">PDF 병합기 - 간편하고 안전한 PDF 합치기</title>
     <!-- Tailwind CSS 로드 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- pdf-lib 라이브러리 로드 (클라이언트 측 PDF 조작) -->
@@ -38,12 +38,12 @@
                     <i data-lucide="files" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">PDF 병합기</h1>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="appName">PDF 병합기</h1>
                 </div>
             </div>
             <div class="flex items-center space-x-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/50 px-3 py-1.5 rounded-full">
                 <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
-                <span>100% 브라우저 로컬 처리</span>
+                <span data-i18n="localBadge">100% 브라우저 로컬 처리</span>
             </div>
         </div>
     </header>
@@ -53,8 +53,8 @@
         
         <!-- 안내 문구 -->
         <div class="text-center mb-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">여러 PDF 파일을 하나로 합치세요</h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">파일을 드래그하여 추가하고, 원하는 순서대로 정렬한 뒤 병합할 수 있습니다.</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="heroTitle">여러 PDF 파일을 하나로 합치세요</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="heroDesc">파일을 드래그하여 추가하고, 원하는 순서대로 정렬한 뒤 병합할 수 있습니다.</p>
         </div>
 
         <!-- 알림 메시지 배너 (alert 대체용) -->
@@ -70,9 +70,9 @@
                 </div>
                 <div>
                     <p class="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
-                        여기로 PDF 파일을 드래그하거나 <span class="text-indigo-600 dark:text-indigo-400 underline underline-offset-4">파일 선택</span>
+                        <span data-i18n="dropPrompt">여기로 PDF 파일을 드래그하거나</span> <span class="text-indigo-600 dark:text-indigo-400 underline underline-offset-4" data-i18n="chooseFiles">파일 선택</span>
                     </p>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-i18n="dropHint">
                         여러 개의 PDF 파일을 동시에 선택할 수 있습니다
                     </p>
                 </div>
@@ -83,7 +83,7 @@
         <div id="file-list-section" class="mt-8 hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                 <div class="flex items-center space-x-2">
-                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">병합할 파일 목록</h3>
+                    <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100" data-i18n="fileListTitle">병합할 파일 목록</h3>
                     <span id="file-count-badge" class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold px-2.5 py-0.5 rounded-full">0개</span>
                     <span id="total-pages-badge" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium px-2.5 py-0.5 rounded-full">총 0페이지</span>
                 </div>
@@ -91,11 +91,11 @@
                 <div class="flex items-center space-x-2">
                     <button id="add-more-btn" type="button" class="inline-flex items-center px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
                         <i data-lucide="plus" class="w-4 h-4 mr-1.5"></i>
-                        파일 추가
+                        <span data-i18n="addFiles">파일 추가</span>
                     </button>
                     <button id="clear-all-btn" type="button" class="inline-flex items-center px-3 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800/50 rounded-xl hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors">
                         <i data-lucide="trash-2" class="w-4 h-4 mr-1.5"></i>
-                        전체 삭제
+                        <span data-i18n="clearAll">전체 삭제</span>
                     </button>
                 </div>
             </div>
@@ -103,7 +103,7 @@
             <!-- 정렬 안내 -->
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 flex items-center">
                 <i data-lucide="grip-vertical" class="w-3.5 h-3.5 mr-1"></i>
-                항목을 드래그하거나 화살표 버튼을 눌러 병합 순서를 변경할 수 있습니다.
+                <span data-i18n="reorderHint">항목을 드래그하거나 화살표 버튼을 눌러 병합 순서를 변경할 수 있습니다.</span>
             </p>
 
             <!-- 파일 카드 리스트 (SortableJS 적용) -->
@@ -115,18 +115,18 @@
             <div class="mt-8 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 sm:p-6 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div class="flex-grow">
-                        <label for="output-filename" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        <label for="output-filename" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="outputLabel">
                             저장할 파일 이름
                         </label>
                         <div class="relative flex items-center">
-                            <input type="text" id="output-filename" value="merged_document" placeholder="파일 이름을 입력하세요" class="w-full pl-4 pr-14 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
+                            <input type="text" id="output-filename" value="merged_document" placeholder="파일 이름을 입력하세요" data-i18n-placeholder="outputPlaceholder" class="w-full pl-4 pr-14 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all">
                             <span class="absolute right-4 text-sm font-medium text-slate-400 select-none">.pdf</span>
                         </div>
                     </div>
 
                     <button id="merge-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:bg-slate-400 dark:disabled:bg-slate-600 rounded-xl shadow-sm hover:shadow transition-all cursor-pointer">
                         <i data-lucide="combine" class="w-5 h-5 mr-2"></i>
-                        <span id="merge-btn-text">PDF 합치기 및 다운로드</span>
+                        <span id="merge-btn-text" data-i18n="mergeBtn">PDF 합치기 및 다운로드</span>
                     </button>
                 </div>
             </div>
@@ -137,12 +137,119 @@
     <!-- 하단 푸터 -->
     <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-auto">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            <p>모든 PDF 처리는 사용자의 기기 내에서 직접 수행되며, 외부 서버로 파일이 업로드되지 않습니다.</p>
+            <p data-i18n="footer">모든 PDF 처리는 사용자의 기기 내에서 직접 수행되며, 외부 서버로 파일이 업로드되지 않습니다.</p>
         </div>
     </footer>
 
     <!-- 애플리케이션 로직 스크립트 -->
     <script>
+        // ===== 다국어(i18n) 처리 =====
+        // 브라우저의 선호 언어 목록에서 처음 나오는 ko/en을 사용하고, 둘 다 없으면 영어로 표시
+        const I18N = {
+            ko: {
+                pageTitle: 'PDF 병합기 - 간편하고 안전한 PDF 합치기',
+                appName: 'PDF 병합기',
+                localBadge: '100% 브라우저 로컬 처리',
+                heroTitle: '여러 PDF 파일을 하나로 합치세요',
+                heroDesc: '파일을 드래그하여 추가하고, 원하는 순서대로 정렬한 뒤 병합할 수 있습니다.',
+                dropPrompt: '여기로 PDF 파일을 드래그하거나',
+                chooseFiles: '파일 선택',
+                dropHint: '여러 개의 PDF 파일을 동시에 선택할 수 있습니다',
+                fileListTitle: '병합할 파일 목록',
+                addFiles: '파일 추가',
+                clearAll: '전체 삭제',
+                reorderHint: '항목을 드래그하거나 화살표 버튼을 눌러 병합 순서를 변경할 수 있습니다.',
+                outputLabel: '저장할 파일 이름',
+                outputPlaceholder: '파일 이름을 입력하세요',
+                mergeBtn: 'PDF 합치기 및 다운로드',
+                mergeNeedTwo: '2개 이상의 PDF가 필요합니다',
+                merging: 'PDF 병합 처리 중...',
+                footer: '모든 PDF 처리는 사용자의 기기 내에서 직접 수행되며, 외부 서버로 파일이 업로드되지 않습니다.',
+                fileCount: n => `${n}개`,
+                totalPages: n => `총 ${n}페이지`,
+                pages: n => `${n}페이지`,
+                dragToReorder: '드래그하여 순서 변경',
+                moveUp: '위로 이동',
+                moveDown: '아래로 이동',
+                removeItem: '목록에서 제거',
+                notPdf: name => `'${name}'은(는) PDF 파일이 아닙니다.`,
+                encrypted: name => `'${name}'은(는) 암호로 보호되어 있어 병합할 수 없습니다.`,
+                readError: name => `'${name}' 파일을 읽는 중 오류가 발생했습니다.`,
+                filesAdded: n => `${n}개의 PDF 파일이 추가되었습니다.`,
+                needTwoWarning: '병합하려면 최소 2개 이상의 PDF 파일을 추가해주세요.',
+                mergeSuccess: name => `'${name}' 파일이 성공적으로 병합되어 다운로드됩니다!`,
+                mergeError: 'PDF 병합 중 오류가 발생했습니다. 손상된 파일이 있는지 확인해주세요.',
+                cleared: '모든 파일 목록이 초기화되었습니다.'
+            },
+            en: {
+                pageTitle: 'PDF Merger - Combine PDFs Easily and Securely',
+                appName: 'PDF Merger',
+                localBadge: '100% processed in your browser',
+                heroTitle: 'Combine multiple PDFs into one',
+                heroDesc: 'Drag files in, arrange them in the order you want, then merge.',
+                dropPrompt: 'Drag PDF files here or',
+                chooseFiles: 'choose files',
+                dropHint: 'You can select multiple PDF files at once',
+                fileListTitle: 'Files to merge',
+                addFiles: 'Add files',
+                clearAll: 'Clear all',
+                reorderHint: 'Drag items or use the arrow buttons to change the merge order.',
+                outputLabel: 'Output file name',
+                outputPlaceholder: 'Enter a file name',
+                mergeBtn: 'Merge & download PDF',
+                mergeNeedTwo: 'At least 2 PDFs required',
+                merging: 'Merging PDFs...',
+                footer: 'All PDF processing happens on your device. Files are never uploaded to any server.',
+                fileCount: n => `${n} ${n === 1 ? 'file' : 'files'}`,
+                totalPages: n => `${n} ${n === 1 ? 'page' : 'pages'} total`,
+                pages: n => `${n} ${n === 1 ? 'page' : 'pages'}`,
+                dragToReorder: 'Drag to reorder',
+                moveUp: 'Move up',
+                moveDown: 'Move down',
+                removeItem: 'Remove from list',
+                notPdf: name => `'${name}' is not a PDF file.`,
+                encrypted: name => `'${name}' is password-protected and cannot be merged.`,
+                readError: name => `An error occurred while reading '${name}'.`,
+                filesAdded: n => `${n} PDF ${n === 1 ? 'file' : 'files'} added.`,
+                needTwoWarning: 'Please add at least 2 PDF files to merge.',
+                mergeSuccess: name => `'${name}' was merged successfully and is downloading!`,
+                mergeError: 'An error occurred while merging. Please check for damaged files.',
+                cleared: 'The file list has been cleared.'
+            }
+        };
+
+        function detectLang() {
+            const langs = navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || navigator.userLanguage || 'en'];
+            for (const l of langs) {
+                const code = String(l).toLowerCase().split('-')[0];
+                if (I18N[code]) return code;
+            }
+            return 'en';
+        }
+
+        const LANG = detectLang();
+        const dict = I18N[LANG];
+
+        // 번역 조회: 값이 함수면 인자를 넘겨 호출
+        function t(key, ...args) {
+            const v = dict[key] ?? I18N.en[key] ?? key;
+            return typeof v === 'function' ? v(...args) : v;
+        }
+
+        // 정적 텍스트에 번역 적용
+        function applyStaticTranslations() {
+            document.documentElement.lang = LANG;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = t(el.dataset.i18nPlaceholder);
+            });
+        }
+        applyStaticTranslations();
+
         // Lucide 아이콘 초기화
         lucide.createIcons();
 
@@ -240,7 +347,7 @@
             for (const file of fileArray) {
                 // PDF 확장자 또는 MIME 타입 확인
                 if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                    showToast(`'${file.name}'은(는) PDF 파일이 아닙니다.`, 'error');
+                    showToast(t('notPdf', file.name), 'error');
                     continue;
                 }
 
@@ -262,16 +369,16 @@
                 } catch (err) {
                     console.error('PDF 로드 오류:', err);
                     if (err.message && err.message.includes('encrypted')) {
-                        showToast(`'${file.name}'은(는) 암호로 보호되어 있어 병합할 수 없습니다.`, 'error');
+                        showToast(t('encrypted', file.name), 'error');
                     } else {
-                        showToast(`'${file.name}' 파일을 읽는 중 오류가 발생했습니다.`, 'error');
+                        showToast(t('readError', file.name), 'error');
                     }
                 }
             }
 
             if (addedCount > 0) {
                 renderFileList();
-                showToast(`${addedCount}개의 PDF 파일이 추가되었습니다.`, 'success');
+                showToast(t('filesAdded', addedCount), 'success');
             }
             
             // input 초기화 (동일 파일 재선택 가능하도록)
@@ -300,7 +407,7 @@
                 li.innerHTML = `
                     <div class="flex items-center space-x-3 min-w-0 flex-grow">
                         <!-- 드래그 핸들 -->
-                        <div class="drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded touch-none" title="드래그하여 순서 변경">
+                        <div class="drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded touch-none" title="${t('dragToReorder')}">
                             <i data-lucide="grip-vertical" class="w-5 h-5"></i>
                         </div>
                         
@@ -322,20 +429,20 @@
                             <div class="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 <span>${formatBytes(item.size)}</span>
                                 <span>•</span>
-                                <span class="font-medium text-indigo-600 dark:text-indigo-400">${item.pageCount}페이지</span>
+                                <span class="font-medium text-indigo-600 dark:text-indigo-400">${t('pages', item.pageCount)}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- 순서 이동 및 삭제 버튼 -->
                     <div class="flex items-center space-x-1 flex-shrink-0">
-                        <button type="button" onclick="moveItem(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="위로 이동">
+                        <button type="button" onclick="moveItem(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="${t('moveUp')}">
                             <i data-lucide="arrow-up" class="w-4 h-4"></i>
                         </button>
-                        <button type="button" onclick="moveItem(${index}, 1)" ${index === pdfFiles.length - 1 ? 'disabled' : ''} class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="아래로 이동">
+                        <button type="button" onclick="moveItem(${index}, 1)" ${index === pdfFiles.length - 1 ? 'disabled' : ''} class="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" title="${t('moveDown')}">
                             <i data-lucide="arrow-down" class="w-4 h-4"></i>
                         </button>
-                        <button type="button" onclick="removeItem('${item.id}')" class="p-2 text-rose-500 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors ml-1" title="목록에서 제거">
+                        <button type="button" onclick="removeItem('${item.id}')" class="p-2 text-rose-500 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 transition-colors ml-1" title="${t('removeItem')}">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -345,14 +452,14 @@
             });
 
             // 배지 및 버튼 상태 업데이트
-            fileCountBadge.textContent = `${pdfFiles.length}개`;
-            totalPagesBadge.textContent = `총 ${totalPages}페이지`;
+            fileCountBadge.textContent = t('fileCount', pdfFiles.length);
+            totalPagesBadge.textContent = t('totalPages', totalPages);
             mergeBtn.disabled = pdfFiles.length < 2;
             
             if (pdfFiles.length < 2) {
-                mergeBtnText.textContent = '2개 이상의 PDF가 필요합니다';
+                mergeBtnText.textContent = t('mergeNeedTwo');
             } else {
-                mergeBtnText.textContent = 'PDF 합치기 및 다운로드';
+                mergeBtnText.textContent = t('mergeBtn');
             }
 
             // 새로 추가된 DOM 요소의 아이콘 렌더링
@@ -379,14 +486,14 @@
         // PDF 병합 및 다운로드 실행
         async function mergePDFs() {
             if (pdfFiles.length < 2) {
-                showToast('병합하려면 최소 2개 이상의 PDF 파일을 추가해주세요.', 'warning');
+                showToast(t('needTwoWarning'), 'warning');
                 return;
             }
 
             // 버튼 로딩 상태 전환
             mergeBtn.disabled = true;
             const originalText = mergeBtnText.textContent;
-            mergeBtnText.textContent = 'PDF 병합 처리 중...';
+            mergeBtnText.textContent = t('merging');
 
             try {
                 // 새 PDF 문서 생성
@@ -418,10 +525,10 @@
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
 
-                showToast(`'${fileName}' 파일이 성공적으로 병합되어 다운로드됩니다!`, 'success');
+                showToast(t('mergeSuccess', fileName), 'success');
             } catch (error) {
                 console.error('PDF 병합 실패:', error);
-                showToast('PDF 병합 중 오류가 발생했습니다. 손상된 파일이 있는지 확인해주세요.', 'error');
+                showToast(t('mergeError'), 'error');
             } finally {
                 mergeBtn.disabled = false;
                 mergeBtnText.textContent = originalText;
@@ -468,7 +575,7 @@
         clearAllBtn.addEventListener('click', () => {
             pdfFiles = [];
             renderFileList();
-            showToast('모든 파일 목록이 초기화되었습니다.', 'info');
+            showToast(t('cleared'), 'info');
         });
 
         mergeBtn.addEventListener('click', mergePDFs);
